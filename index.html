@@ -16,52 +16,108 @@
     
 
 <main>
-        <section id="ekran-startowy">
-            <h1>Quiz na czas</h1>
 
-            <label for="imie">Podaj imię:</label>
-            <input type="text" id="imie" placeholder="Twoje imię">
+<section id="ekran-startowy" class="container min-vh-100 d-flex align-items-center">
+    <div class="row w-100 justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6 text-center">
 
-            <button id="start">Rozpocznij quiz</button>
+            <h1 class="mb-4">Quiz na czas</h1>
 
-            <h2>Ranking TOP 5</h2>
-            <ol id="ranking"></ol>
-        </section>
+            <div class="mb-4">
+                <label for="imie" class="form-label">Podaj imię:</label>
+                <input type="text" id="imie" class="form-control text-center" placeholder="Twoje imię">
+            </div>
 
-        <section id="ekran-quizu">
-            <h2 id="numer-pytania">Pytanie 1/10</h2>
+            <button id="start" class="btn btn-primary btn-lg w-100 mb-5">
+                Rozpocznij quiz
+            </button>
 
-            <p id="wynik">Punkty: 0</p>
+            <h2 class="mb-3">Ranking TOP 5</h2>
 
-            <div id="czas">
+            <ol id="ranking" class="list-group list-group-numbered text-start">
+            </ol>
+
+        </div>
+    </div>
+</section>
+
+
+
+<section id="ekran-quizu" class="container min-vh-100 d-flex align-items-center">
+    <div class="row w-100 justify-content-center">
+
+        <div class="col-12 text-center">
+
+            <h2 id="numer-pytania" class="mb-3">
+                Pytanie 1/10
+            </h2>
+
+            <p id="wynik" class="fs-5">
+                Punkty: 0
+            </p>
+
+            <div id="czas" class="mb-4">
                 <p>15 sekund</p>
-                <div id="pasek-czasu"></div>
+
+                <div class="progress">
+                    <div id="pasek-czasu" class="progress-bar" role="progressbar" style="width: 100%"></div>
+                </div>
             </div>
 
-            <h2 id="tresc-pytania"></h2>
+            <h2 id="tresc-pytania" class="mb-4"></h2>
 
-            <div id="odpowiedzi">
-                <button value="0"></button>
-                <button value="1"></button>
-                <button value="2"></button>
-                <button value="3"></button>
+            <div id="odpowiedzi" class="row g-3">
+
+                <div class="col-12 col-md-6">
+                    <button value="0" class="btn btn-secondary btn-lg w-100"></button>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <button value="1" class="btn btn-secondary btn-lg w-100"></button>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <button value="2" class="btn btn-secondary btn-lg w-100"></button>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <button value="3" class="btn btn-secondary btn-lg w-100"></button>
+                </div>
+
             </div>
 
-            <p id="informacja"></p>
-        </section>
+            <p id="informacja" class="mt-4"></p>
 
-        <section id="ekran-koncowy">
-            <h1>Koniec quizu!</h1>
+        </div>
 
-            <p id="wynik-koncowy"></p>
-            <p id="poprawne-odpowiedzi"></p>
+    </div>
+</section>
 
-            <h2>Błędne odpowiedzi</h2>
-            <ul id="lista-bledow"></ul>
+<section id="ekran-koncowy" class="container min-vh-100 d-flex align-items-center">
+    <div class="row w-100 justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6 text-center">
 
-            <button id="powrot">Powrót</button>
-        </section>
+            <h1 class="mb-4">Koniec quizu!</h1>
+
+            <p id="wynik-koncowy" class="fs-4 mb-2"></p>
+            <p id="poprawne-odpowiedzi" class="fs-5 mb-4"></p>
+
+            <h2 class="mb-3">Błędne odpowiedzi</h2>
+
+            <ul id="lista-bledow" class="list-group text-start mb-4">
+            </ul>
+
+            <button id="powrot" class="btn btn-primary btn-lg w-100">
+                Powrót
+            </button>
+
+        </div>
+    </div>
+</section>
+
+
     </main>
+
 <script src="bazaPytan.js"></script>
 <script src="losowaniePytan.js"></script>
     <script>
@@ -83,9 +139,12 @@ function pokazpytanie(indexPytania) {
 
 
 
-for (let i = 0; i < 10; i++) {
-    setTimeout(function() {pokazpytanie(i);}, i * 5000);
 
+for (let i = 0; i < 10; i++) {
+    setTimeout(function() {
+    pokazpytanie(i);
+    $("#numer-pytania").text("Pytanie:"+(i+1)+"/10")
+    }, i * 5000);
 }
 
 
