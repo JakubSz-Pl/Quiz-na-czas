@@ -9,12 +9,89 @@
   integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
   crossorigin="anonymous">
 </script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
 </head>
 <body>
+    
+
+<main>
+        <section id="ekran-startowy">
+            <h1>Quiz na czas</h1>
+
+            <label for="imie">Podaj imię:</label>
+            <input type="text" id="imie" placeholder="Twoje imię">
+
+            <button id="start">Rozpocznij quiz</button>
+
+            <h2>Ranking TOP 5</h2>
+            <ol id="ranking"></ol>
+        </section>
+
+        <section id="ekran-quizu">
+            <h2 id="numer-pytania">Pytanie 1/10</h2>
+
+            <p id="wynik">Punkty: 0</p>
+
+            <div id="czas">
+                <p>15 sekund</p>
+                <div id="pasek-czasu"></div>
+            </div>
+
+            <h2 id="tresc-pytania"></h2>
+
+            <div id="odpowiedzi">
+                <button value="0"></button>
+                <button value="1"></button>
+                <button value="2"></button>
+                <button value="3"></button>
+            </div>
+
+            <p id="informacja"></p>
+        </section>
+
+        <section id="ekran-koncowy">
+            <h1>Koniec quizu!</h1>
+
+            <p id="wynik-koncowy"></p>
+            <p id="poprawne-odpowiedzi"></p>
+
+            <h2>Błędne odpowiedzi</h2>
+            <ul id="lista-bledow"></ul>
+
+            <button id="powrot">Powrót</button>
+        </section>
+    </main>
 <script src="bazaPytan.js"></script>
 <script src="losowaniePytan.js"></script>
-    
-    
-    
+    <script>
+        $(function(){
+        
+
+let pytaniaDoQuizu = wylosujNowePytania();
+
+function pokazpytanie(indexPytania) {
+    console.log(pytaniaDoQuizu)
+    if (pytaniaDoQuizu[indexPytania] === undefined) {
+        return;
+    }
+    $("#tresc-pytania").text(pytaniaDoQuizu[indexPytania].tresc);
+    $("#odpowiedzi button").each(function(index) {
+        $(this).text(pytaniaDoQuizu[indexPytania].odpowiedzi[index].tresc);
+    });
+}
+
+
+
+for (let i = 0; i < 10; i++) {
+    setTimeout(function() {pokazpytanie(i);}, i * 5000);
+
+}
+
+
+})
+    </script>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 </body>
 </html>
