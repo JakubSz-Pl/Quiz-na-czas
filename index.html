@@ -9,7 +9,7 @@
   integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
   crossorigin="anonymous">
 </script>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
 
 </head>
 <body>
@@ -28,7 +28,7 @@
                 <input type="text" id="imie" class="form-control text-center" placeholder="Twoje imię">
             </div>
 
-            <button id="start" class="btn btn-primary btn-lg w-100 mb-5">
+            <button id="start" class="btn btn-secondary btn-lg w-100 mb-5">
                 Rozpocznij quiz
             </button>
 
@@ -68,20 +68,20 @@
 
             <div id="odpowiedzi" class="row g-3">
 
-                <div class="col-12 col-md-6">
-                    <button value="0" class="btn btn-secondary btn-lg w-100"></button>
+                <div class="col-12 col-md-6 my-2">
+                    <button value="0" class="btn btn-lg w-100"></button>
                 </div>
 
-                <div class="col-12 col-md-6">
-                    <button value="1" class="btn btn-secondary btn-lg w-100"></button>
+                <div class="col-12 col-md-6 my-2">
+                    <button value="1" class="btn  btn-lg w-100"></button>
                 </div>
 
-                <div class="col-12 col-md-6">
-                    <button value="2" class="btn btn-secondary btn-lg w-100"></button>
+                <div class="col-12 col-md-6 my-2">
+                    <button value="2" class="btn  btn-lg w-100"></button>
                 </div>
 
-                <div class="col-12 col-md-6">
-                    <button value="3" class="btn btn-secondary btn-lg w-100"></button>
+                <div class="col-12 col-md-6 my-2">
+                    <button value="3" class="btn  btn-lg w-100"></button>
                 </div>
 
             </div>
@@ -121,134 +121,324 @@
 <script src="bazaPytan.js"></script>
 <script src="losowaniePytan.js"></script>
     <script>
- $(function() {
 
-    let punkty = 0;
-    let pozostalo = 15;
-    let aktualnePytanie = 0;
-    let odpowiedzUdzielona = false;
+$(function () {
 
+    // ==========================================
+    // ZMIENNE PRZECHOWUJĄCE STAN QUIZU
+    // ==========================================
+
+    let punkty = 0;                 // Liczba zdobytych punktów
+    let pozostalo = 15;             // Pozostały czas na odpowiedź
+    let aktualnePytanie = 0;        // Numer aktualnego pytania (liczony od 0)
+    let odpowiedzUdzielona = false; // Czy gracz już odpowiedział?
+
+    // Losujemy pytania, które pojawią się w quizie
     let pytaniaDoQuizu = wylosujNowePytania();
+
+
+    // ==========================================
+    // WYŚWIETLANIE PYTANIA
+    // ==========================================
 
     function pokazpytanie(indexPytania) {
 
+        // Sprawdzamy, czy istnieje pytanie o podanym indeksie
+        // Jeśli nie, kończymy quiz
         if (pytaniaDoQuizu[indexPytania] === undefined) {
             zakonczQuiz();
             return;
         }
 
-        $("#tresc-pytania").text(pytaniaDoQuizu[indexPytania].tresc);
+        // Wyświetlamy treść pytania
+        $("#tresc-pytania").text(
+            pytaniaDoQuizu[indexPytania].tresc
+        );
 
-        $("#odpowiedzi button").each(function(index) {
-            $(this).text(pytaniaDoQuizu[indexPytania].odpowiedzi[index].tresc);
-            $(this).prop("disabled", false);
-        });
+        // Wyświetlamy numer pytania, np. Pytanie: 1/10
+        $("#numer-pytania").text(
+            "Pytanie: " + (indexPytania + 1) + "/10"
+        );
 
-        $("#numer-pytania").text("Pytanie: " + (indexPytania + 1) + "/10");
+        // Czyścimy komunikat z poprzedniego pytania
         $("#informacja").text("");
 
+
+        // Pobieramy wszystkie przyciski z odpowiedziami
+        $("#odpowiedzi button").each(function (index) {
+
+            // Ustawiamy tekst odpowiedzi na przycisku
+            $(this).text(
+                pytaniaDoQuizu[indexPytania].odpowiedzi[index].tresc
+            );
+
+            // Usuwamy stare kolory i ustawiamy domyślny wygląd
+            $(this)
+                .removeClass("btn-success btn-danger")
+                .addClass("btn-secondary")
+
+                // Odblokowujemy przyciski odpowiedzi
+                .prop("disabled", false);
+
+        });
+
+        // Uruchamiamy odliczanie czasu dla nowego pytania
         startCzasu();
     }
 
 
+    // ==========================================
+    // ODLICZANIE CZASU
+    // ==========================================
+
     function startCzasu() {
 
-        let czas = 15;
+        let czas = 15; // Czas na odpowiedź w sekundach
+
         pozostalo = czas;
+
+        // Na początku pytania gracz jeszcze nie odpowiedział
         odpowiedzUdzielona = false;
 
+        // Usuwamy poprzedni timer, jeśli jeszcze działa
         clearInterval(window.timer);
 
+        // Ustawiamy pasek czasu na pełną szerokość
         $("#pasek-czasu").css("width", "100%");
+
+        // Wyświetlamy początkowy czas
         $("#czas p").text(czas + " sekund");
 
-        window.timer = setInterval(function() {
 
+        // setInterval wykonuje kod co 100 milisekund (0,1 sekundy)
+        window.timer = setInterval(function () {
+
+            // Zmniejszamy pozostały czas o 0,1 sekundy
             pozostalo -= 0.1;
 
+
+            // SPRAWDZAMY, CZY CZAS SIĘ SKOŃCZYŁ
             if (pozostalo <= 0) {
+
+                // Pokazujemy graczowi poprawną odpowiedź
+                $("#odpowiedzi button").each(function (index) {
+
+                    if (
+                        pytaniaDoQuizu[aktualnePytanie]
+                            .odpowiedzi[index].poprawna === true
+                    ) {
+
+                        // Zielony kolor oznacza poprawną odpowiedź
+                        $(this)
+                            .removeClass("btn-secondary")
+                            .addClass("btn-success");
+                    }
+
+                });
+
+                // Ustawiamy czas na zero
                 pozostalo = 0;
+
+                // Zatrzymujemy odliczanie
                 clearInterval(window.timer);
 
+                // Informujemy gracza o końcu czasu
                 $("#informacja").text("Koniec czasu!");
 
-                setTimeout(nastepnePytanie, 700);
+                // Blokujemy możliwość udzielenia odpowiedzi
+                odpowiedzUdzielona = true;
+
+                $("#odpowiedzi button").prop("disabled", true);
+
+                // Po 2 sekundach przechodzimy do kolejnego pytania
+                setTimeout(nastepnePytanie, 2000);
             }
 
+
+            // OBLICZANIE SZEROKOŚCI PASKA CZASU
+
+            // Obliczamy, ile procent czasu pozostało
             let procent = (pozostalo / czas) * 100;
 
+            // Aktualizujemy szerokość paska
             $("#pasek-czasu").css("width", procent + "%");
-            $("#czas p").text(Math.ceil(pozostalo) + " sekund");
+
+            // Wyświetlamy pozostały czas zaokrąglony w górę
+            $("#czas p").text(
+                Math.ceil(pozostalo) + " sekund"
+            );
 
         }, 100);
+
     }
 
 
+    // ==========================================
+    // SPRAWDZANIE ODPOWIEDZI GRACZA
+    // ==========================================
+
     function sprawdzOdpowiedz(indexOdpowiedzi) {
 
+        // Jeśli gracz już odpowiedział lub skończył się czas,
+        // nie wykonujemy dalszego kodu
         if (odpowiedzUdzielona || pozostalo <= 0) {
             return;
         }
 
+        // Zapisujemy, że odpowiedź została już udzielona
         odpowiedzUdzielona = true;
 
+        // Zatrzymujemy odliczanie czasu
         clearInterval(window.timer);
 
-        let odpowiedz = pytaniaDoQuizu[aktualnePytanie].odpowiedzi[indexOdpowiedzi];
+
+        // Pobieramy tablicę odpowiedzi aktualnego pytania
+        let odpowiedzi =
+            pytaniaDoQuizu[aktualnePytanie].odpowiedzi;
+
+        // Blokujemy wszystkie przyciski, aby nie można było
+        // kliknąć kolejnej odpowiedzi
+        $("#odpowiedzi button").prop("disabled", true);
+
+
+        // Pokazujemy poprawną odpowiedź na zielono
+        $("#odpowiedzi button").each(function (index) {
+
+            if (odpowiedzi[index].poprawna === true) {
+
+                $(this)
+                    .removeClass("btn-secondary")
+                    .addClass("btn-success");
+            }
+
+        });
+
+
+        // Pobieramy odpowiedź, którą wybrał gracz
+        let odpowiedz = odpowiedzi[indexOdpowiedzi];
+
+
+        // SPRAWDZAMY, CZY ODPOWIEDŹ JEST POPRAWNA
 
         if (odpowiedz.poprawna === true) {
 
+            // Przyznajemy 10 punktów oraz dodatkowe punkty
+            // za czas, który pozostał do końca odliczania
             let zdobytePunkty = 10 + Math.ceil(pozostalo);
 
+            // Dodajemy zdobyte punkty do wyniku gracza
             punkty += zdobytePunkty;
 
+            // Aktualizujemy wynik wyświetlany na stronie
             $("#wynik").text("Punkty: " + punkty);
 
-            $("#informacja").text("Poprawna odpowiedź! +" + zdobytePunkty + " pkt");
+            // Informujemy o poprawnej odpowiedzi
+            $("#informacja").text(
+                "Poprawna odpowiedź! +" + zdobytePunkty + " pkt"
+            );
 
         } else {
 
+            // Jeśli odpowiedź jest błędna,
+            // zaznaczamy wybrany przycisk na czerwono
+            $("#odpowiedzi button").eq(indexOdpowiedzi)
+                .removeClass("btn-secondary")
+                .removeClass("btn-success")
+                .addClass("btn-danger");
+
+            // Wyświetlamy komunikat o błędnej odpowiedzi
             $("#informacja").text("Błędna odpowiedź!");
+
         }
 
-        setTimeout(nastepnePytanie, 700);
+
+        // Po 2 sekundach przechodzimy do następnego pytania
+        setTimeout(nastepnePytanie, 2000);
+
     }
 
 
+    // ==========================================
+    // PRZECHODZENIE DO NASTĘPNEGO PYTANIA
+    // ==========================================
+
     function nastepnePytanie() {
 
+        // Zwiększamy numer aktualnego pytania o 1
         aktualnePytanie++;
 
-        if (aktualnePytanie >= 10 || aktualnePytanie >= pytaniaDoQuizu.length) {
+        // Sprawdzamy, czy wykorzystaliśmy już 10 pytań
+        // lub czy skończyły się dostępne pytania
+        if (
+            aktualnePytanie >= 10 ||
+            aktualnePytanie >= pytaniaDoQuizu.length
+        ) {
+
+            // Jeśli tak, kończymy quiz
             zakonczQuiz();
             return;
         }
 
+        // Jeśli są kolejne pytania, wyświetlamy następne
         pokazpytanie(aktualnePytanie);
+
     }
 
+
+    // ==========================================
+    // ZAKOŃCZENIE QUIZU
+    // ==========================================
 
     function zakonczQuiz() {
 
+        // Zatrzymujemy timer, żeby nie odliczał dalej
         clearInterval(window.timer);
 
+        // Wyświetlamy informację o zakończeniu quizu
         $("#tresc-pytania").text("Koniec quizu!");
-        $("#wynik").text("Twój wynik: " + punkty + " punktów");
+
+        // Wyświetlamy końcowy wynik gracza
+        $("#wynik").text(
+            "Twój wynik: " + punkty + " punktów"
+        );
+
+        // Wyświetlamy komunikat o zakończeniu
         $("#informacja").text("Quiz został zakończony.");
+
     }
 
-    $("#odpowiedzi button").click(function() {
 
+    // ==========================================
+    // OBSŁUGA KLIKNIĘCIA PRZYCISKÓW ODPOWIEDZI
+    // ==========================================
+
+    $("#odpowiedzi button").click(function () {
+
+        // Pobieramy wartość przycisku, który został kliknięty
+        // Number() zamienia pobraną wartość na liczbę
         let indexOdpowiedzi = Number($(this).val());
 
+        // Przekazujemy indeks do funkcji sprawdzającej odpowiedź
         sprawdzOdpowiedz(indexOdpowiedzi);
 
     });
 
 
+    // ==========================================
+    // PRZYGOTOWANIE I URUCHOMIENIE QUIZU
+    // ==========================================
+
+    // Na początku blokujemy wszystkie przyciski odpowiedzi
+    $("#odpowiedzi button").prop("disabled", true);
+
+    // Usuwamy ewentualny wcześniej uruchomiony timer
+    clearInterval(window.timer);
+
+    // Wyświetlamy pierwsze pytanie i rozpoczynamy quiz
     pokazpytanie(0);
 
 });
+;
     </script>
 
 <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
