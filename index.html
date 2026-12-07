@@ -121,65 +121,134 @@
 <script src="bazaPytan.js"></script>
 <script src="losowaniePytan.js"></script>
     <script>
-        $(function(){
-        
+ $(function() {
 
-let pytaniaDoQuizu = wylosujNowePytania();
+    let punkty = 0;
+    let pozostalo = 15;
+    let aktualnePytanie = 0;
+    let odpowiedzUdzielona = false;
 
-function pokazpytanie(indexPytania) {
-    console.log(pytaniaDoQuizu)
-    if (pytaniaDoQuizu[indexPytania] === undefined) {
-        return;
-    }
-    $("#tresc-pytania").text(pytaniaDoQuizu[indexPytania].tresc);
-    $("#odpowiedzi button").each(function(index) {
-        $(this).text(pytaniaDoQuizu[indexPytania].odpowiedzi[index].tresc);
-    });
-}
+    let pytaniaDoQuizu = wylosujNowePytania();
 
+    function pokazpytanie(indexPytania) {
 
-
-function startCzasu() {
-    let czas = 15;
-    let pozostalo = czas;
-
-    clearInterval(window.timer);
-
-    $("#pasek-czasu").css("width", "100%");
-    $("#pozostaly-czas").text(czas + " sekund");
-
-    window.timer = setInterval(function() {
-        pozostalo -= 0.1;
-
-        if (pozostalo <= 0) {
-            pozostalo = 0;
-            clearInterval(window.timer);
+        if (pytaniaDoQuizu[indexPytania] === undefined) {
+            zakonczQuiz();
+            return;
         }
 
-        let procent = (pozostalo / czas) * 100;
+        $("#tresc-pytania").text(pytaniaDoQuizu[indexPytania].tresc);
 
-        $("#pasek-czasu").css("width", procent + "%");
-        $("#pozostaly-czas").text(Math.ceil(pozostalo) + " sekund");
-    }, 100);
-}
+        $("#odpowiedzi button").each(function(index) {
+            $(this).text(pytaniaDoQuizu[indexPytania].odpowiedzi[index].tresc);
+            $(this).prop("disabled", false);
+        });
 
-
-
-
-
-
-for (let i = 0; i < 10; i++) {
-    setTimeout(function() {
-        pokazpytanie(i);
-        $("#numer-pytania").text("Pytanie:" + (i + 1) + "/10");
+        $("#numer-pytania").text("Pytanie: " + (indexPytania + 1) + "/10");
+        $("#informacja").text("");
 
         startCzasu();
-
-    }, i * 15000);
-}
+    }
 
 
-})
+    function startCzasu() {
+
+        let czas = 15;
+        pozostalo = czas;
+        odpowiedzUdzielona = false;
+
+        clearInterval(window.timer);
+
+        $("#pasek-czasu").css("width", "100%");
+        $("#czas p").text(czas + " sekund");
+
+        window.timer = setInterval(function() {
+
+            pozostalo -= 0.1;
+
+            if (pozostalo <= 0) {
+                pozostalo = 0;
+                clearInterval(window.timer);
+
+                $("#informacja").text("Koniec czasu!");
+
+                setTimeout(nastepnePytanie, 700);
+            }
+
+            let procent = (pozostalo / czas) * 100;
+
+            $("#pasek-czasu").css("width", procent + "%");
+            $("#czas p").text(Math.ceil(pozostalo) + " sekund");
+
+        }, 100);
+    }
+
+
+    function sprawdzOdpowiedz(indexOdpowiedzi) {
+
+        if (odpowiedzUdzielona || pozostalo <= 0) {
+            return;
+        }
+
+        odpowiedzUdzielona = true;
+
+        clearInterval(window.timer);
+
+        let odpowiedz = pytaniaDoQuizu[aktualnePytanie].odpowiedzi[indexOdpowiedzi];
+
+        if (odpowiedz.poprawna === true) {
+
+            let zdobytePunkty = 10 + Math.ceil(pozostalo);
+
+            punkty += zdobytePunkty;
+
+            $("#wynik").text("Punkty: " + punkty);
+
+            $("#informacja").text("Poprawna odpowiedź! +" + zdobytePunkty + " pkt");
+
+        } else {
+
+            $("#informacja").text("Błędna odpowiedź!");
+        }
+
+        setTimeout(nastepnePytanie, 700);
+    }
+
+
+    function nastepnePytanie() {
+
+        aktualnePytanie++;
+
+        if (aktualnePytanie >= 10 || aktualnePytanie >= pytaniaDoQuizu.length) {
+            zakonczQuiz();
+            return;
+        }
+
+        pokazpytanie(aktualnePytanie);
+    }
+
+
+    function zakonczQuiz() {
+
+        clearInterval(window.timer);
+
+        $("#tresc-pytania").text("Koniec quizu!");
+        $("#wynik").text("Twój wynik: " + punkty + " punktów");
+        $("#informacja").text("Quiz został zakończony.");
+    }
+
+    $("#odpowiedzi button").click(function() {
+
+        let indexOdpowiedzi = Number($(this).val());
+
+        sprawdzOdpowiedz(indexOdpowiedzi);
+
+    });
+
+
+    pokazpytanie(0);
+
+});
     </script>
 
 <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
