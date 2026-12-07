@@ -25,7 +25,7 @@
 
             <div class="mb-4">
                 <label for="imie" class="form-label">Podaj imię:</label>
-                <input type="text" id="imie" class="form-control text-center" placeholder="Twoje imię">
+                <input type="text" id="imie" class="form-control text-center" placeholder="Twoje imię" required>
             </div>
 
             <button id="start" class="btn btn-secondary btn-lg w-100 mb-5">
@@ -43,7 +43,7 @@
 
 
 
-<section id="ekran-quizu" class="container min-vh-100 d-flex align-items-center">
+<section id="ekran-quizu" class="container min-vh-100 d-flex align-items-center d-none">
     <div class="row w-100 justify-content-center">
 
         <div class="col-12 text-center">
@@ -125,7 +125,8 @@
 
 
 $(function () {
-
+    let imieGracza = "";
+    let wynikZapisany = false;
     let punkty = 0;
     let liczbaPoprawnych = 0;
     let bledneOdpowiedzi = [];
@@ -133,6 +134,48 @@ $(function () {
     let aktualnePytanie = 0;
     let odpowiedzUdzielona = false;
     let pytaniaDoQuizu = wylosujNowePytania();
+
+    function pokazRanking() {
+        let ranking = JSON.parse(localStorage.getItem("ranking")) || [];
+
+        ranking.sort((a, b) => b.punkty - a.punkty);
+
+        ranking = ranking.slice(0, 5);
+
+        $("#ranking").empty();
+
+        ranking.forEach(function (gracz) {
+            $("#ranking").append(
+                $("<li class='list-group-item'></li>").text(
+                    gracz.imie + " - " + gracz.punkty + " pkt"
+                )
+            );
+        });
+    }
+
+    function zapiszWynik() {
+        if (wynikZapisany) return;
+
+        let ranking = JSON.parse(localStorage.getItem("ranking")) || [];
+
+        ranking.push({
+            imie: imieGracza,
+            punkty: punkty
+        });
+
+        ranking.sort((a, b) => b.punkty - a.punkty);
+
+        ranking = ranking.slice(0, 5);
+
+        localStorage.setItem("ranking", JSON.stringify(ranking));
+
+        wynikZapisany = true;
+
+        pokazRanking();
+    }
+
+
+
 
     function pokazpytanie(indexPytania) {
         if (pytaniaDoQuizu[indexPytania] === undefined) {
@@ -258,6 +301,7 @@ $(function () {
     }
 
     function zakonczQuiz() {
+    zapiszWynik();
     clearInterval(window.timer);
 
     $("#ekran-quizu").addClass("d-none");
@@ -292,10 +336,40 @@ $(function () {
         sprawdzOdpowiedz(indexOdpowiedzi);
     });
 
+    $("#start").click(function () {
+        imieGracza = $("#imie").val().trim();
+
+        if (imieGracza === "") {
+            $("#imie").focus();
+            return;
+        }
+
+        punkty = 0;
+        liczbaPoprawnych = 0;
+        bledneOdpowiedzi = [];
+        aktualnePytanie = 0;
+        wynikZapisany = false;
+        pytaniaDoQuizu = wylosujNowePytania();
+
+        $("#wynik").text("Punkty: 0");
+        $("#ekran-startowy").addClass("d-none");
+        $("#ekran-koncowy").addClass("d-none");
+        $("#ekran-quizu").removeClass("d-none");
+
+        pokazpytanie(0);
+    });
+
+    $("#powrot").click(function () {
+        clearInterval(window.timer);
+        $("#ekran-koncowy").addClass("d-none");
+        $("#ekran-quizu").addClass("d-none");
+        $("#ekran-startowy").removeClass("d-none");
+        pokazRanking();
+    });
+
     $("#odpowiedzi button").prop("disabled", true);
     clearInterval(window.timer);
-
-    pokazpytanie(0);
+    pokazRanking();
 });
 
 
