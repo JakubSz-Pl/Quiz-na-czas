@@ -139,12 +139,43 @@ function pokazpytanie(indexPytania) {
 
 
 
+function startCzasu() {
+    let czas = 15;
+    let pozostalo = czas;
+
+    clearInterval(window.timer);
+
+    $("#pasek-czasu").css("width", "100%");
+    $("#pozostaly-czas").text(czas + " sekund");
+
+    window.timer = setInterval(function() {
+        pozostalo -= 0.1;
+
+        if (pozostalo <= 0) {
+            pozostalo = 0;
+            clearInterval(window.timer);
+        }
+
+        let procent = (pozostalo / czas) * 100;
+
+        $("#pasek-czasu").css("width", procent + "%");
+        $("#pozostaly-czas").text(Math.ceil(pozostalo) + " sekund");
+    }, 100);
+}
+
+
+
+
+
 
 for (let i = 0; i < 10; i++) {
     setTimeout(function() {
-    pokazpytanie(i);
-    $("#numer-pytania").text("Pytanie:"+(i+1)+"/10")
-    }, i * 5000);
+        pokazpytanie(i);
+        $("#numer-pytania").text("Pytanie:" + (i + 1) + "/10");
+
+        startCzasu();
+
+    }, i * 15000);
 }
 
 
