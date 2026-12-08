@@ -124,6 +124,7 @@
 
 
 $(function () {
+    //zmienne w projekcie
     let imieGracza = "";
     let wynikZapisany = false;
     let punkty = 0;
@@ -133,7 +134,7 @@ $(function () {
     let aktualnePytanie = 0;
     let odpowiedzUdzielona = false;
     let pytaniaDoQuizu = wylosujNowePytania();
-
+    //wygenerowanie rankingu
     function pokazRanking() {
         let ranking = JSON.parse(localStorage.getItem("ranking")) || [];
 
@@ -151,7 +152,7 @@ $(function () {
             );
         });
     }
-
+    // zapisanie wyniku oraz ukazanie tablicy
     function zapiszWynik() {
         if (wynikZapisany) return;
 
@@ -175,7 +176,7 @@ $(function () {
 
 
 
-
+    // wygenerowanie nowego pytania
     function pokazpytanie(indexPytania) {
         if (pytaniaDoQuizu[indexPytania] === undefined) {
             zakonczQuiz();
@@ -196,7 +197,7 @@ $(function () {
 
         startCzasu();
     }
-
+    // odliczanie czasu
     function startCzasu() {
         let czas = 15;
         pozostalo = czas;
@@ -240,7 +241,7 @@ $(function () {
             $("#czas p").text(Math.ceil(pozostalo) + " sekund");
         }, 100);
     }
-
+    //sprawdzanie poprawnej odpowiedzi
     function sprawdzOdpowiedz(indexOdpowiedzi) {
         if (odpowiedzUdzielona || pozostalo <= 0) {
             return;
@@ -287,7 +288,7 @@ $(function () {
 
         setTimeout(nastepnePytanie, 2000);
     }
-
+    //przejscie do nastepnego pytania
     function nastepnePytanie() {
         aktualnePytanie++;
 
@@ -298,7 +299,7 @@ $(function () {
 
         pokazpytanie(aktualnePytanie);
     }
-
+    //zakonczenie calego quizu
     function zakonczQuiz() {
     zapiszWynik();
     clearInterval(window.timer);
@@ -329,12 +330,12 @@ $(function () {
         });
     }
 }
-
+    //wywolanie sprawdzania odpowiedzi na buttonie
     $("#odpowiedzi button").click(function () {
         let indexOdpowiedzi = Number($(this).val());
         sprawdzOdpowiedz(indexOdpowiedzi);
     });
-
+    // wywolanie rozpoczecia quizu
     $("#start").click(function () {
         imieGracza = $("#imie").val().trim();
 
@@ -357,7 +358,7 @@ $(function () {
 
         pokazpytanie(0);
     });
-
+    //powrot na start
     $("#powrot").click(function () {
         clearInterval(window.timer);
         $("#ekran-koncowy").addClass("d-none");
