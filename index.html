@@ -303,7 +303,7 @@ $(function () {
     function zakonczQuiz() {
     zapiszWynik();
     clearInterval(window.timer);
-
+    $("#imie").val("");
     $("#ekran-quizu").addClass("d-none");
     $("#ekran-koncowy").removeClass("d-none");
 
