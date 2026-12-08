@@ -1,185 +1,186 @@
 
 bazaPytan = [
     {
-        tresc: "Jaka jest stolica Polski?",
+        tresc: "Które jezioro jest najgłębszym jeziorem świata?",
         odpowiedzi: [
-            { tresc: "Kraków", poprawna: false },
-            { tresc: "Warszawa", poprawna: true },
-            { tresc: "Gdańsk", poprawna: false },
-            { tresc: "Poznań", poprawna: false }
+            { tresc: "Jezioro Tanganika", poprawna: false },
+            { tresc: "Jezioro Bajkał", poprawna: true },
+            { tresc: "Morze Kaspijskie", poprawna: false },
+            { tresc: "Jezioro Wiktorii", poprawna: false }
         ]
     },
     {
-        tresc: "Jaki jest największy ocean na Ziemi?",
+        tresc: "Które państwo posiada najwięcej stref czasowych, uwzględniając terytoria zamorskie?",
         odpowiedzi: [
-            { tresc: "Ocean Atlantycki", poprawna: false },
-            { tresc: "Ocean Indyjski", poprawna: false },
-            { tresc: "Ocean Spokojny", poprawna: true },
-            { tresc: "Ocean Arktyczny", poprawna: false }
-        ]
-    },
-    {
-        tresc: "Która rzeka jest najdłuższa w Polsce?",
-        odpowiedzi: [
-            { tresc: "Odra", poprawna: false },
-            { tresc: "Warta", poprawna: false },
-            { tresc: "Bug", poprawna: false },
-            { tresc: "Wisła", poprawna: true }
-        ]
-    },
-    {
-        tresc: "Na jakim kontynencie leży Egipt?",
-        odpowiedzi: [
-            { tresc: "Azja", poprawna: false },
-            { tresc: "Afryka", poprawna: true },
-            { tresc: "Europa", poprawna: false },
-            { tresc: "Australia", poprawna: false }
-        ]
-    },
-    {
-        tresc: "Jaka jest stolica Francji?",
-        odpowiedzi: [
-            { tresc: "Lyon", poprawna: false },
-            { tresc: "Marsylia", poprawna: false },
-            { tresc: "Paryż", poprawna: true },
-            { tresc: "Nicea", poprawna: false }
-        ]
-    },
-    {
-        tresc: "Który kontynent jest największy?",
-        odpowiedzi: [
-            { tresc: "Afryka", poprawna: false },
-            { tresc: "Europa", poprawna: false },
-            { tresc: "Azja", poprawna: true },
-            { tresc: "Ameryka Południowa", poprawna: false }
-        ]
-    },
-    {
-        tresc: "Jak nazywa się najwyższy szczyt świata?",
-        odpowiedzi: [
-            { tresc: "K2", poprawna: false },
-            { tresc: "Mount Everest", poprawna: true },
-            { tresc: "Mont Blanc", poprawna: false },
-            { tresc: "Kilimandżaro", poprawna: false }
-        ]
-    },
-    {
-        tresc: "Ile jest kontynentów na Ziemi w popularnym podziale?",
-        odpowiedzi: [
-            { tresc: "5", poprawna: false },
-            { tresc: "6", poprawna: false },
-            { tresc: "7", poprawna: true },
-            { tresc: "8", poprawna: false }
-        ]
-    },
-    {
-        tresc: "Jaka jest stolica Niemiec?",
-        odpowiedzi: [
-            { tresc: "Monachium", poprawna: false },
-            { tresc: "Hamburg", poprawna: false },
-            { tresc: "Berlin", poprawna: true },
-            { tresc: "Frankfurt", poprawna: false }
-        ]
-    },
-    {
-        tresc: "Które państwo ma największą powierzchnię na świecie?",
-        odpowiedzi: [
-            { tresc: "Kanada", poprawna: false },
-            { tresc: "Chiny", poprawna: false },
+            { tresc: "Rosja", poprawna: false },
             { tresc: "USA", poprawna: false },
-            { tresc: "Rosja", poprawna: true }
+            { tresc: "Francja", poprawna: true },
+            { tresc: "Wielka Brytania", poprawna: false }
         ]
     },
     {
-        tresc: "Na jakim kontynencie leży Brazylia?",
+        tresc: "Która cieśnina oddziela Azję od Ameryki Północnej?",
         odpowiedzi: [
-            { tresc: "Afryka", poprawna: false },
-            { tresc: "Ameryka Południowa", poprawna: true },
-            { tresc: "Azja", poprawna: false },
-            { tresc: "Europa", poprawna: false }
+            { tresc: "Cieśnina Davisa", poprawna: false },
+            { tresc: "Cieśnina Beringa", poprawna: true },
+            { tresc: "Cieśnina Gibraltarska", poprawna: false },
+            { tresc: "Cieśnina Magellana", poprawna: false }
         ]
     },
     {
-        tresc: "Jaka jest stolica Włoch?",
+        tresc: "Które państwo jest całkowicie otoczone przez terytorium Republiki Południowej Afryki?",
         odpowiedzi: [
-            { tresc: "Mediolan", poprawna: false },
-            { tresc: "Wenecja", poprawna: false },
-            { tresc: "Rzym", poprawna: true },
-            { tresc: "Neapol", poprawna: false }
+            { tresc: "Eswatini", poprawna: false },
+            { tresc: "Lesotho", poprawna: true },
+            { tresc: "Botswana", poprawna: false },
+            { tresc: "Namibia", poprawna: false }
         ]
     },
     {
-        tresc: "Które morze znajduje się na północy Polski?",
+        tresc: "Jak nazywa się najgłębszy punkt oceanów na Ziemi?",
         odpowiedzi: [
-            { tresc: "Morze Czarne", poprawna: false },
-            { tresc: "Morze Bałtyckie", poprawna: true },
-            { tresc: "Morze Śródziemne", poprawna: false },
-            { tresc: "Morze Północne", poprawna: false }
+            { tresc: "Rów Tonga", poprawna: false },
+            { tresc: "Głębia Challengera", poprawna: true },
+            { tresc: "Rów Filipiński", poprawna: false },
+            { tresc: "Głębia Milwaukee", poprawna: false }
         ]
     },
     {
-        tresc: "Jaka jest największa gorąca pustynia świata?",
+        tresc: "Która rzeka przepływa przez najwięcej państw?",
         odpowiedzi: [
-            { tresc: "Gobi", poprawna: false },
-            { tresc: "Kalahari", poprawna: false },
-            { tresc: "Sahara", poprawna: true },
-            { tresc: "Atakama", poprawna: false }
+            { tresc: "Dunaj", poprawna: true },
+            { tresc: "Ren", poprawna: false },
+            { tresc: "Nil", poprawna: false },
+            { tresc: "Mekong", poprawna: false }
         ]
     },
     {
-        tresc: "Jaka jest stolica Hiszpanii?",
+        tresc: "Które z poniższych państw nie ma dostępu do Morza Śródziemnego?",
         odpowiedzi: [
-            { tresc: "Barcelona", poprawna: false },
-            { tresc: "Madryt", poprawna: true },
-            { tresc: "Sewilla", poprawna: false },
-            { tresc: "Walencja", poprawna: false }
+            { tresc: "Albania", poprawna: false },
+            { tresc: "Bośnia i Hercegowina", poprawna: false },
+            { tresc: "Macedonia Północna", poprawna: true },
+            { tresc: "Monako", poprawna: false }
         ]
     },
     {
-        tresc: "Który kraj słynie z kształtu przypominającego but?",
+        tresc: "Jak nazywa się najwyższy szczyt Andów?",
         odpowiedzi: [
-            { tresc: "Grecja", poprawna: false },
-            { tresc: "Portugalia", poprawna: false },
-            { tresc: "Włochy", poprawna: true },
-            { tresc: "Chorwacja", poprawna: false }
+            { tresc: "Ojos del Salado", poprawna: false },
+            { tresc: "Aconcagua", poprawna: true },
+            { tresc: "Huascarán", poprawna: false },
+            { tresc: "Chimborazo", poprawna: false }
         ]
     },
     {
-        tresc: "W jakich górach leży Mount Everest?",
+        tresc: "Które państwo posiada eksklawę Nachiczewan?",
         odpowiedzi: [
-            { tresc: "Alpy", poprawna: false },
+            { tresc: "Armenia", poprawna: false },
+            { tresc: "Gruzja", poprawna: false },
+            { tresc: "Azerbejdżan", poprawna: true },
+            { tresc: "Turcja", poprawna: false }
+        ]
+    },
+    {
+        tresc: "Która pustynia jest uznawana za najsuchszą niepolarną pustynię świata?",
+        odpowiedzi: [
+            { tresc: "Namib", poprawna: false },
+            { tresc: "Atakama", poprawna: true },
+            { tresc: "Sahara", poprawna: false },
+            { tresc: "Rub al-Chali", poprawna: false }
+        ]
+    },
+    {
+        tresc: "Które państwo ma największą liczbę wysp na świecie?",
+        odpowiedzi: [
+            { tresc: "Indonezja", poprawna: false },
+            { tresc: "Filipiny", poprawna: false },
+            { tresc: "Szwecja", poprawna: true },
+            { tresc: "Norwegia", poprawna: false }
+        ]
+    },
+    {
+        tresc: "Jak nazywa się depresja położona najniżej na lądzie na świecie?",
+        odpowiedzi: [
+            { tresc: "Depresja Turfańska", poprawna: false },
+            { tresc: "Depresja Morza Martwego", poprawna: true },
+            { tresc: "Depresja Kattara", poprawna: false },
+            { tresc: "Kotlina Kaszgarska", poprawna: false }
+        ]
+    },
+    {
+        tresc: "Która rzeka uchodzi do Morza Aralskiego?",
+        odpowiedzi: [
+            { tresc: "Amu-daria", poprawna: true },
+            { tresc: "Indus", poprawna: false },
+            { tresc: "Ili", poprawna: false },
+            { tresc: "Tarim", poprawna: false }
+        ]
+    },
+    {
+        tresc: "Które z poniższych państw leży jednocześnie na półkuli północnej i południowej?",
+        odpowiedzi: [
+            { tresc: "Kenia", poprawna: true },
+            { tresc: "Maroko", poprawna: false },
+            { tresc: "Egipt", poprawna: false },
+            { tresc: "Mongolia", poprawna: false }
+        ]
+    },
+    {
+        tresc: "Jak nazywa się najdłuższy system górski na Ziemi, jeśli uwzględnić również jego podmorską część?",
+        odpowiedzi: [
             { tresc: "Andy", poprawna: false },
-            { tresc: "Himalaje", poprawna: true },
-            { tresc: "Karpaty", poprawna: false }
+            { tresc: "Grzbiet Śródatlantycki", poprawna: false },
+            { tresc: "System grzbietów śródoceanicznych", poprawna: true },
+            { tresc: "Himalaje", poprawna: false }
         ]
     },
     {
-        tresc: "Jaka jest stolica Japonii?",
+        tresc: "Które państwo jest położone najbardziej na zachód spośród wymienionych?",
         odpowiedzi: [
-            { tresc: "Kioto", poprawna: false },
-            { tresc: "Osaka", poprawna: false },
-            { tresc: "Tokio", poprawna: true },
-            { tresc: "Hiroshima", poprawna: false }
+            { tresc: "Portugalia", poprawna: false },
+            { tresc: "Islandia", poprawna: false },
+            { tresc: "Kanada", poprawna: true },
+            { tresc: "Irlandia", poprawna: false }
         ]
     },
     {
-        tresc: "Która planeta jest nazywana Błękitną Planetą?",
+        tresc: "Które jezioro jest największym jeziorem słodkowodnym świata pod względem powierzchni?",
         odpowiedzi: [
-            { tresc: "Mars", poprawna: false },
-            { tresc: "Wenus", poprawna: false },
-            { tresc: "Ziemia", poprawna: true },
-            { tresc: "Neptun", poprawna: false }
+            { tresc: "Jezioro Bajkał", poprawna: false },
+            { tresc: "Jezioro Wiktorii", poprawna: false },
+            { tresc: "Jezioro Górne", poprawna: true },
+            { tresc: "Jezioro Huron", poprawna: false }
         ]
     },
     {
-        tresc: "Które państwo ma stolicę w Oslo?",
+        tresc: "Który kraj ma stolicę położoną najwyżej nad poziomem morza spośród wymienionych?",
         odpowiedzi: [
-            { tresc: "Szwecja", poprawna: false },
-            { tresc: "Norwegia", poprawna: true },
-            { tresc: "Finlandia", poprawna: false },
-            { tresc: "Dania", poprawna: false }
+            { tresc: "Nepal", poprawna: false },
+            { tresc: "Boliwia", poprawna: true },
+            { tresc: "Ekwador", poprawna: false },
+            { tresc: "Etiopia", poprawna: false }
+        ]
+    },
+    {
+        tresc: "Jak nazywa się prąd morski odpowiedzialny za wyjątkowo łagodny klimat zachodniej Europy?",
+        odpowiedzi: [
+            { tresc: "Prąd Labradorski", poprawna: false },
+            { tresc: "Prąd Kanaryjski", poprawna: false },
+            { tresc: "Północnoatlantycki", poprawna: true },
+            { tresc: "Prąd Benguelski", poprawna: false }
+        ]
+    },
+    {
+        tresc: "Które państwo posiada najdłuższą linię brzegową na świecie?",
+        odpowiedzi: [
+            { tresc: "Rosja", poprawna: false },
+            { tresc: "Australia", poprawna: false },
+            { tresc: "Kanada", poprawna: true },
+            { tresc: "Indonezja", poprawna: false }
         ]
     }
 ];
+
 
 localStorage.setItem("bazaPytan", JSON.stringify(bazaPytan)); // LOCALSTORAGE PRZECHOWUJE TYLKO STRINGA DALTEGO STRINGIFY
