@@ -122,40 +122,30 @@
         <script>
 
 
-
 $(function () {
 
-    // Zmienne przechowujące informacje o aktualnej rozgrywce
-    let imieGracza = ""; // Imię wpisane przez gracza
-    let wynikZapisany = false; // Sprawdza, czy wynik został już zapisany
-    let punkty = 0; // Liczba zdobytych punktów
-    let liczbaPoprawnych = 0; // Liczba poprawnych odpowiedzi
-    let bledneOdpowiedzi = []; // Tablica przechowująca błędne odpowiedzi
-    let pozostalo = 15; // Czas pozostały na odpowiedź
-    let aktualnePytanie = 0; // Numer aktualnie wyświetlanego pytania
-    let odpowiedzUdzielona = false; // Informuje, czy gracz udzielił już odpowiedzi
-    let pytaniaDoQuizu = wylosujNowePytania(); // Losowanie pytań do quizu
+    let imieGracza = "";
+    let wynikZapisany = false;
+    let punkty = 0;
+    let liczbaPoprawnych = 0;
+    let bledneOdpowiedzi = [];
+    let pozostalo = 15;
+    let aktualnePytanie = 0;
+    let odpowiedzUdzielona = false;
+    let pytaniaDoQuizu = wylosujNowePytania();
 
-
-    // Funkcja wyświetlająca ranking pięciu najlepszych graczy
     function pokazRanking() {
 
-        // Pobranie rankingu z localStorage lub utworzenie pustej tablicy
         let ranking = JSON.parse(localStorage.getItem("ranking")) || [];
 
-        // Sortowanie graczy od największej liczby punktów do najmniejszej
         ranking.sort((a, b) => b.punkty - a.punkty);
 
-        // Pozostawienie tylko pięciu najlepszych wyników
         ranking = ranking.slice(0, 5);
 
-        // Usunięcie poprzedniej zawartości rankingu
         $("#ranking").empty();
 
-        // Przejście przez wszystkich graczy znajdujących się w rankingu
         ranking.forEach(function (gracz) {
 
-            // Dodanie gracza do listy wraz z imieniem i liczbą punktów
             $("#ranking").append(
                 $("<li class='list-group-item'></li>").text(
                     gracz.imie + " - " + gracz.punkty + " pkt"
@@ -164,302 +154,210 @@ $(function () {
         });
     }
 
-
-    // Funkcja zapisująca wynik gracza w pamięci przeglądarki
     function zapiszWynik() {
 
-        // Jeżeli wynik został już zapisany, funkcja kończy działanie
         if (wynikZapisany) return;
 
-        // Pobranie aktualnego rankingu z localStorage
         let ranking = JSON.parse(localStorage.getItem("ranking")) || [];
 
-        // Dodanie nowego gracza i jego wyniku do rankingu
         ranking.push({
             imie: imieGracza,
             punkty: punkty
         });
 
-        // Posortowanie wyników od największego do najmniejszego
         ranking.sort((a, b) => b.punkty - a.punkty);
 
-        // Ograniczenie rankingu do pięciu najlepszych wyników
         ranking = ranking.slice(0, 5);
 
-        // Zapisanie rankingu w pamięci przeglądarki jako tekst JSON
         localStorage.setItem("ranking", JSON.stringify(ranking));
 
-        // Ustawienie informacji, że wynik został już zapisany
         wynikZapisany = true;
 
-        // Ponowne wyświetlenie zaktualizowanego rankingu
         pokazRanking();
     }
 
-
-
-    // Funkcja wyświetlająca pytanie o podanym indeksie
     function pokazpytanie(indexPytania) {
 
-        // Sprawdzenie, czy istnieje pytanie o podanym indeksie
         if (pytaniaDoQuizu[indexPytania] === undefined) {
 
-            // Jeżeli nie ma kolejnego pytania, quiz zostaje zakończony
             zakonczQuiz();
             return;
         }
 
-        // Wyświetlenie treści pytania
         $("#tresc-pytania").text(pytaniaDoQuizu[indexPytania].tresc);
 
-        // Wyświetlenie numeru aktualnego pytania
         $("#numer-pytania").text("Pytanie: " + (indexPytania + 1) + "/10");
 
-        // Wyczyszczenie komunikatu o odpowiedzi
         $("#informacja").text("");
 
-        // Przejście przez wszystkie cztery przyciski odpowiedzi
         $("#odpowiedzi button").each(function (index) {
 
-            // Ustawienie treści odpowiedzi na przycisku
             $(this)
                 .text(pytaniaDoQuizu[indexPytania].odpowiedzi[index].tresc)
-
-                // Usunięcie klas oznaczających odpowiedź poprawną lub błędną
                 .removeClass("btn-success btn-danger")
-
-                // Przywrócenie domyślnego wyglądu przycisku
                 .addClass("btn-secondary")
-
-                // Odblokowanie przycisku, aby można było wybrać odpowiedź
                 .prop("disabled", false);
         });
 
-        // Rozpoczęcie odliczania czasu na odpowiedź
         startCzasu();
     }
 
-
-    // Funkcja rozpoczynająca odliczanie 15 sekund na odpowiedź
     function startCzasu() {
 
-        let czas = 15; // Całkowity czas przeznaczony na odpowiedź
-        pozostalo = czas; // Ustawienie początkowego czasu
-        odpowiedzUdzielona = false; // Zresetowanie informacji o odpowiedzi
+        let czas = 15;
+        pozostalo = czas;
+        odpowiedzUdzielona = false;
 
-        // Zatrzymanie poprzedniego licznika, jeśli jeszcze działa
         clearInterval(window.timer);
 
-        // Ustawienie paska czasu na pełną szerokość
         $("#pasek-czasu").css("width", "100%");
 
-        // Wyświetlenie początkowego czasu
         $("#czas p").text(czas + " sekund");
 
-        // Uruchomienie funkcji wykonywanej co 100 milisekund
         window.timer = setInterval(function () {
 
-            // Zmniejszanie pozostałego czasu o 0,1 sekundy
             pozostalo -= 0.1;
 
-            // Sprawdzenie, czy czas na odpowiedź się skończył
             if (pozostalo <= 0) {
 
-                // Dodanie pytania i poprawnej odpowiedzi do listy błędów
                 bledneOdpowiedzi.push({
                     pytanie: pytaniaDoQuizu[aktualnePytanie].tresc,
                     odpowiedz: pytaniaDoQuizu[aktualnePytanie].odpowiedzi.find(odp => odp.poprawna === true).tresc
                 });
 
-                // Przejście przez wszystkie przyciski odpowiedzi
                 $("#odpowiedzi button").each(function (index) {
 
-                    // Sprawdzenie, która odpowiedź jest poprawna
                     if (pytaniaDoQuizu[aktualnePytanie].odpowiedzi[index].poprawna === true) {
 
-                        // Zaznaczenie poprawnej odpowiedzi na zielono
                         $(this)
                             .removeClass("btn-secondary")
                             .addClass("btn-success");
                     }
                 });
 
-                // Ustawienie czasu na zero
                 pozostalo = 0;
 
-                // Zatrzymanie licznika
                 clearInterval(window.timer);
 
-                // Wyświetlenie komunikatu o zakończeniu czasu
                 $("#informacja").text("Koniec czasu!");
 
-                // Zablokowanie możliwości udzielenia odpowiedzi
                 odpowiedzUdzielona = true;
 
-                // Zablokowanie wszystkich przycisków odpowiedzi
                 $("#odpowiedzi button").prop("disabled", true);
 
-                // Po dwóch sekundach przejście do następnego pytania
                 setTimeout(nastepnePytanie, 2000);
             }
 
-            // Obliczenie procentowej szerokości paska czasu
             let procent = (pozostalo / czas) * 100;
 
-            // Aktualizacja szerokości paska postępu
             $("#pasek-czasu").css("width", procent + "%");
 
-            // Wyświetlenie pozostałego czasu zaokrąglonego w górę
             $("#czas p").text(Math.ceil(pozostalo) + " sekund");
 
         }, 100);
     }
 
-
-    // Funkcja sprawdzająca, czy wybrana odpowiedź jest poprawna
     function sprawdzOdpowiedz(indexOdpowiedzi) {
 
-        // Sprawdzenie, czy gracz już odpowiedział lub skończył się czas
         if (odpowiedzUdzielona || pozostalo <= 0) {
-            return; // Zakończenie funkcji
+            return;
         }
 
-        // Zapisanie informacji, że gracz udzielił odpowiedzi
         odpowiedzUdzielona = true;
 
-        // Zatrzymanie odliczania czasu
         clearInterval(window.timer);
 
-        // Pobranie tablicy odpowiedzi do aktualnego pytania
         let odpowiedzi = pytaniaDoQuizu[aktualnePytanie].odpowiedzi;
 
-        // Zablokowanie wszystkich przycisków, aby nie można było zmienić odpowiedzi
         $("#odpowiedzi button").prop("disabled", true);
 
-        // Przejście przez wszystkie przyciski odpowiedzi
         $("#odpowiedzi button").each(function (index) {
 
-            // Sprawdzenie, która odpowiedź jest poprawna
             if (odpowiedzi[index].poprawna === true) {
 
-                // Zaznaczenie poprawnej odpowiedzi na zielono
                 $(this)
                     .removeClass("btn-secondary")
                     .addClass("btn-success");
             }
         });
 
-        // Pobranie odpowiedzi wybranej przez gracza na podstawie indeksu
         let odpowiedz = odpowiedzi[indexOdpowiedzi];
 
-        // Sprawdzenie, czy wybrana odpowiedź jest poprawna
         if (odpowiedz.poprawna === true) {
 
-            // Zwiększenie liczby poprawnych odpowiedzi
             liczbaPoprawnych++;
 
-            // Obliczenie zdobytych punktów: 10 punktów plus pozostały czas
             let zdobytePunkty = 10 + Math.ceil(pozostalo);
 
-            // Dodanie zdobytych punktów do wyniku gracza
             punkty += zdobytePunkty;
 
-            // Aktualizacja wyświetlanego wyniku
             $("#wynik").text("Punkty: " + punkty);
 
-            // Wyświetlenie informacji o poprawnej odpowiedzi i zdobytych punktach
             $("#informacja").text("Poprawna odpowiedź! +" + zdobytePunkty + " pkt");
 
         } else {
 
-            // Dodanie błędnego pytania i poprawnej odpowiedzi do tablicy błędów
             bledneOdpowiedzi.push({
                 pytanie: pytaniaDoQuizu[aktualnePytanie].tresc,
                 odpowiedz: odpowiedzi.find(odp => odp.poprawna === true).tresc
             });
 
-            // Zaznaczenie błędnie wybranej odpowiedzi na czerwono
             $("#odpowiedzi button").eq(indexOdpowiedzi)
                 .removeClass("btn-secondary")
                 .removeClass("btn-success")
                 .addClass("btn-danger");
 
-            // Wyświetlenie komunikatu o błędnej odpowiedzi
             $("#informacja").text("Błędna odpowiedź!");
         }
 
-        // Po dwóch sekundach przejście do kolejnego pytania
         setTimeout(nastepnePytanie, 2000);
     }
 
-
-    // Funkcja przechodząca do następnego pytania
     function nastepnePytanie() {
 
-        // Zwiększenie indeksu aktualnego pytania o jeden
         aktualnePytanie++;
 
-        // Sprawdzenie, czy osiągnięto koniec pytań
         if (aktualnePytanie >= 10 || aktualnePytanie >= pytaniaDoQuizu.length) {
 
-            // Zakończenie quizu, jeśli nie ma już kolejnych pytań
             zakonczQuiz();
             return;
         }
 
-        // Wyświetlenie następnego pytania
         pokazpytanie(aktualnePytanie);
     }
 
-
-    // Funkcja kończąca quiz i wyświetlająca ekran końcowy
     function zakonczQuiz() {
 
-        // Zapisanie wyniku gracza w rankingu
         zapiszWynik();
 
-        // Zatrzymanie licznika czasu
         clearInterval(window.timer);
 
-        // Wyczyszczenie pola z imieniem gracza
         $("#imie").val("");
 
-        // Ukrycie ekranu quizu
         $("#ekran-quizu").addClass("d-none");
 
-        // Pokazanie ekranu końcowego
         $("#ekran-koncowy").removeClass("d-none");
 
-        // Wyświetlenie końcowej liczby zdobytych punktów
         $("#wynik-koncowy").text("Twój wynik: " + punkty + " punktów");
 
-        // Wyświetlenie liczby poprawnych odpowiedzi
         $("#poprawne-odpowiedzi").text(
             "Poprawne odpowiedzi: " + liczbaPoprawnych + "/10"
         );
 
-        // Wyczyszczenie poprzedniej listy błędnych odpowiedzi
         $("#lista-bledow").empty();
 
-        // Sprawdzenie, czy gracz popełnił jakieś błędy
         if (bledneOdpowiedzi.length === 0) {
 
-            // Wyświetlenie komunikatu, jeśli wszystkie odpowiedzi były poprawne
             $("#lista-bledow").append(
                 '<li class="list-group-item text-success">Wszystkie odpowiedzi poprawne!</li>'
             );
 
         } else {
 
-            // Przejście przez wszystkie błędne odpowiedzi zapisane w tablicy
             bledneOdpowiedzi.forEach(function (blad) {
 
-                // Dodanie pytania i prawidłowej odpowiedzi do listy
                 $("#lista-bledow").append(
                     $('<li class="list-group-item"></li>').html(
-
-                        // Wyświetlenie treści pytania i poprawnej odpowiedzi
-                        // Funkcja text().html() zabezpiecza tekst przed interpretacją jako HTML
                         "<strong>Pytanie:</strong> " + $("<div>").text(blad.pytanie).html() +
                         "<br><strong>Poprawna odpowiedź:</strong> " + $("<div>").text(blad.odpowiedz).html()
                     )
@@ -468,99 +366,68 @@ $(function () {
         }
     }
 
-
-    // Obsługa kliknięcia przycisku odpowiedzi
     $("#odpowiedzi button").click(function () {
 
-        // Pobranie wartości przycisku i zamiana jej na liczbę
         let indexOdpowiedzi = Number($(this).val());
 
-        // Wywołanie funkcji sprawdzającej wybraną odpowiedź
         sprawdzOdpowiedz(indexOdpowiedzi);
     });
 
-
-    // Obsługa kliknięcia przycisku rozpoczęcia quizu
     $("#start").click(function () {
 
-        // Pobranie imienia gracza i usunięcie zbędnych spacji
         imieGracza = $("#imie").val().trim();
 
-        // Sprawdzenie, czy gracz wpisał imię
         if (imieGracza === "") {
 
-            // Ustawienie kursora w polu imienia
             $("#imie").focus();
             return;
         }
 
-        // Wyzerowanie punktów przed rozpoczęciem nowego quizu
         punkty = 0;
 
-        // Wyzerowanie liczby poprawnych odpowiedzi
         liczbaPoprawnych = 0;
 
-        // Wyczyszczenie listy błędnych odpowiedzi
         bledneOdpowiedzi = [];
 
-        // Ustawienie pierwszego pytania
         aktualnePytanie = 0;
 
-        // Umożliwienie zapisania nowego wyniku
         wynikZapisany = false;
 
-        // Ponowne losowanie pytań do quizu
         pytaniaDoQuizu = wylosujNowePytania();
 
-        // Wyzerowanie wyświetlanego wyniku
         $("#wynik").text("Punkty: 0");
 
-        // Ukrycie ekranu startowego
         $("#ekran-startowy").addClass("d-none");
 
-        // Ukrycie ekranu końcowego
         $("#ekran-koncowy").addClass("d-none");
 
-        // Wyświetlenie ekranu quizu
         $("#ekran-quizu").removeClass("d-none");
 
-        // Wyświetlenie pierwszego pytania
         pokazpytanie(0);
     });
 
-
-    // Obsługa kliknięcia przycisku powrotu do ekranu startowego
     $("#powrot").click(function () {
 
-        // Zatrzymanie licznika czasu
         clearInterval(window.timer);
 
-        // Ukrycie ekranu końcowego
         $("#ekran-koncowy").addClass("d-none");
 
-        // Ukrycie ekranu quizu
         $("#ekran-quizu").addClass("d-none");
 
-        // Ponowne pokazanie ekranu startowego
         $("#ekran-startowy").removeClass("d-none");
 
-        // Odświeżenie rankingu
         pokazRanking();
     });
 
-
-    // Zablokowanie przycisków odpowiedzi przed rozpoczęciem quizu
     $("#odpowiedzi button").prop("disabled", true);
 
-    // Wyczyszczenie ewentualnego działającego licznika
     clearInterval(window.timer);
 
-    // Wyświetlenie rankingu po załadowaniu strony
     pokazRanking();
 
 });
-        </script>
 
+        </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmaBRO1HGqm3/MA4EVM51L2a2xU"     crossorigin="anonymous"></script>
     </body>
     </html>
